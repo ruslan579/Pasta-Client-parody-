@@ -747,8 +747,10 @@ void CPastaVisuals::UpdateNowPlaying()
 	{
 		if(m_NowPlayingCoverTexture.IsValid())
 			Graphics()->UnloadTexture(&m_NowPlayingCoverTexture);
+#if defined(CONF_FAMILY_WINDOWS)
 		if(!vPendingCover.empty())
 			LoadTextureFromImageBytes(Graphics(), vPendingCover.data(), vPendingCover.size(), m_NowPlayingCoverTexture, "pasta-now-playing-cover");
+#endif
 	}
 
 	str_copy(m_aNowPlayingText, PendingText.c_str());
