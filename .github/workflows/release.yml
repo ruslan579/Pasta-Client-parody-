@@ -13,9 +13,14 @@ on:
       body:
         description: 'Release description'
         required: false
+      apk_only:
+        description: 'Create a release containing only the Android APK'
+        type: boolean
+        required: true
+        default: true
       run_id:
         description: 'Run ID of the build workflow to download artifacts from'
-        required: true
+        required: false
 
 jobs:
   build-android:
@@ -93,6 +98,7 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Download Ubuntu artifact
+        if: ${{ !inputs.apk_only }}
         uses: actions/download-artifact@v4
         with:
           name: ${{ env.BUILD_PREFIX }}-ubuntu-22.04
@@ -102,6 +108,7 @@ jobs:
           run-id: ${{ github.event.inputs.run_id }}
 
       - name: Download Windows artifact
+        if: ${{ !inputs.apk_only }}
         uses: actions/download-artifact@v4
         with:
           name: ${{ env.BUILD_PREFIX }}-windows-latest
@@ -111,6 +118,7 @@ jobs:
           run-id: ${{ github.event.inputs.run_id }}
 
       - name: Download macOS artifact
+        if: ${{ !inputs.apk_only }}
         uses: actions/download-artifact@v4
         with:
           name: ${{ env.BUILD_PREFIX }}-macOS-latest
@@ -173,6 +181,7 @@ jobs:
           ls -R ./artifacts
 
       - name: Upload Ubuntu
+        if: ${{ !inputs.apk_only }}
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -184,6 +193,7 @@ jobs:
           
 
       - name: Upload Windows
+        if: ${{ !inputs.apk_only }}
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -194,6 +204,7 @@ jobs:
           asset_content_type: application/zip
 
       - name: Upload macOS
+        if: ${{ !inputs.apk_only }}
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
