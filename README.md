@@ -1,8 +1,7 @@
 # Pasta Client
 
-Pasta Client is a custom DDNet/TClient-based client project.
-
-This repository is essentially a **pasted/copy-based KRX client base** that has been reworked into a separate project. A lot of functionality is already present, but **not everything is finished**, and some parts are still rough, inconsistent, or buggy.
+Pasta Client is a custom DDNet/TClient-based client proje
+This repository is essentially a **pasted/copy-based  client base** that has been reworked into a separate project. A lot of functionality is already present, but **not everything is finished**, and some parts are still rough, inconsistent, or buggy.
 
 The current goal of this repo is simple:
 
@@ -26,20 +25,13 @@ So this should be treated as a **base to build on**, not as a clean final produc
 ## What It Is
 
 Pasta Client currently includes a large amount of experimental functionality around:
-
-- aimbot systems
-- avoid/anti-freeze systems
-- Fent Bot
-- Pilot Bot
-- TAS tools
-- misc automation
 - visuals and HUD features
 
 Some of those systems are already usable, some are still in-progress, and some need major cleanup.
 
 ## Important Note
-
-This repo is openly acknowledged as a **copy/paste style KRX-based client base**.
+This repo is openly acknowledged as a **copy/paste style 
+client base**.
 
 It is not presented as a fully original clean-sheet project.
 
