@@ -45,44 +45,4 @@ If you are looking for:
 this is not that.
 
 If you are looking for:
-
-- a big client base
-- lots of experimental systems already wired in
-- a foundation for further cheat/client work
-
-then this repo can still be useful.
-
-## Build
-
-Clone the repository and build it the same way you would build a DDNet/TClient-style client.
-
-On Windows, the usual flow is:
-
-```bat
-cmake -S . -B build
-cmake --build build --config Release --target game-client
-```
-
-The built client binary is typically:
-
-```text
-build/DDNet.exe
-```
-
-## Current Reality
-
-This project may contain:
-
-- unfinished UI
-- half-ported logic
-- broken prediction in some features
-- unstable behavior in bots
-- inconsistent settings behavior
-
-That is expected for now.
-
-## Summary
-
-Pasta Client is a **KRX-style pasted client base** with a lot of experimental features and a lot of unfinished work.
-
-It may be buggy, incomplete, and messy in places, but as a **starting point / base for further cheat development**, it can still be good.
+.
