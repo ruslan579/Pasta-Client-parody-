@@ -75,6 +75,8 @@ function make_cmake() {
 	elif [[ "${TARGET_LIBRARY}" == "freetype" ]]; then
 		local png_path="${PWD}/../png"
 		cmake_targets="--target freetype"
+		# FreeType 2.13.2 declares a CMake minimum below 3.5, which CMake 4 no longer accepts.
+		cmake_arguments+=("-DCMAKE_POLICY_VERSION_MINIMUM=3.5")
 		cmake_arguments+=("-DFT_DISABLE_HARFBUZZ=ON")
 		cmake_arguments+=("-DFT_DISABLE_BZIP2=ON")
 		cmake_arguments+=("-DFT_DISABLE_BROTLI=ON")
